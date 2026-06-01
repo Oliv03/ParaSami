@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Rincón de Paz 🌸 Rincón Seguro</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description"
+    content="Un espacio seguro digital diseñado para brindarte paz, recordarte tu valor incondicional y acompañarte con calma y positividad.">
+  <meta name="theme-color" content="#FDFBF7">
+
+  <!-- Google Fonts: Quicksand, Nunito para encabezados y Inter para el cuerpo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Nunito:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti CDN para micro-interacciones de alegría -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sami: {
+              cream: '#FDFBF7',     // Fondo cálido y ultra reconfortante
+              sand: '#F7F3E9',      // Tono crema un poco más profundo para cards
+              yellow: '#FEF08A',    // Amarillo pastel "corazón de pollito"
+              yellowGlow: '#FDE047',// Amarillo pastel más brillante
+              green: '#DCFCE7',     // Verde hoja muy claro
+              leaf: '#86EFAC',      // Verde hoja pastel
+              forest: '#166534',    // Verde bosque profundo para textos
+              text: '#374151',      // Gris oscuro amigable para el cuerpo
+              clay: '#854D0E',      // Arcilla suave para contraste
+              peach: '#FFEDD5',     // Color durazno pastel suave
+            }
+          },
+          fontFamily: {
+            quicksand: ['Quicksand', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(133, 77, 14, 0.08)',
+            'soft-hover': '0 20px 40px -12px rgba(22, 101, 52, 0.15)',
+            'glow-yellow': '0 0 25px rgba(254, 240, 138, 0.6)',
+            'glow-green': '0 0 25px rgba(220, 252, 231, 0.6)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados y animaciones fluidas utilizando cubic-bezier para máxima suavidad */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #E5E7EB;
+      border-radius: 9999px;
+      border: 3px solid #FDFBF7;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D1D5DB;
+    }
+
+    /* Animación de flotado suave para elementos decorativos */
+    @keyframes floating {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    .animate-float {
+      animation: floating 6s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floating 8s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+      animation-delay: 2s;
+    }
+
+    /* Animación del globo terráqueo/círculo de respiración guiada */
+    @keyframes breatheExpand {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(254, 240, 138, 0.4);
+      }
+
+      33% {
+        transform: scale(1.35);
+        box-shadow: 0 0 45px rgba(254, 240, 138, 0.8);
+      }
+
+      66% {
+        transform: scale(1.35);
+        box-shadow: 0 0 45px rgba(134, 239, 172, 0.7);
+      }
+    }
+
+    .breathing-pulse {
+      animation: breatheExpand 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Animación del movimiento del Quokka al interactuar */
+    @keyframes wiggling {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(-3deg) scale(1.02);
+      }
+
+      75% {
+        transform: rotate(3deg) scale(1.02);
+      }
+    }
+
+    .hover-wiggle:hover {
+      animation: wiggling 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+
+    /* Ondas de música animadas */
+    @keyframes musicWave {
+
+      0%,
+      100% {
+        height: 6px;
+      }
+
+      50% {
+        height: 24px;
+      }
+    }
+
+    .wave-bar {
+      width: 3px;
+      background-color: #854D0E;
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .wave-bar-active {
+      animation: musicWave 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.35s;
+    }
+
+    .wave-bar:nth-child(4) {
+      animation-delay: 0.05s;
+    }
+
+    .wave-bar:nth-child(5) {
+      animation-delay: 0.25s;
+    }
+
+    /* Efecto Glassmorphism refinado */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Transición ultra suave para el cambio de poemas */
+    .fade-transition {
+      transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<!-- Elementos Decorativos de Fondo (Hojas y Luces Flotantes) -->
+<div class="absolute top-10 left-5 w-48 h-48 bg-sami-yellow/30 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="absolute top-1/3 right-10 w-64 h-64 bg-sami-green/40 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 left-1/4 w-72 h-72 bg-sami-peach/40 rounded-full blur-[120px] pointer-events-none">
+</div>
+
+<!-- Hojas orgánicas flotantes (SVG minimalista) para sumergir en el entorno natural del Quokka -->
+<div class="absolute top-20 left-[10%] opacity-20 pointer-events-none animate-float hidden md:block">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5">
+    <path d="M2 22C2 22 6 18 12 18C18 18 22 22 22 22" stroke-linecap="round" />
+    <path d="M12 2C7.5 6.5 6 12.5 12 18C18 12.5 16.5 6.5 12 2Z" fill="#DCFCE7" />
+  </svg>
+</div>
+<div class="absolute top-1/2 right-[8%] opacity-25 pointer-events-none animate-float-delayed hidden md:block">
+  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5">
+    <path d="M12 22C12 22 14 16 20 16" stroke-linecap="round" />
+    <path d="M2 12C6.5 7.5 12.5 6 18 12C12.5 18 6.5 16.5 2 12Z" fill="#86EFAC" />
+  </svg>
+</div>
+
+<!-- Contenedor Principal -->
+<main class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-8 pb-32">
+
+  <!-- Cabecera / Navbar con Logotipo sólido y de alta identidad -->
+  <header class="w-full py-6 flex items-center justify-between border-b border-sami-sand/50 mb-12">
+    <div
+      class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/70 backdrop-blur-sm shadow-sm border border-white/80">
+      <!-- Icono del Quokka sólido y definido en verde bosque profundo -->
+      <svg viewBox="0 0 100 100" class="w-7 h-7 drop-shadow-sm text-sami-forest fill-sami-yellowGlow">
+        <circle cx="50" cy="50" r="38" fill="#DCFCE7" stroke="#166534" stroke-width="4.5" />
+        <circle cx="28" cy="28" r="9" fill="#86EFAC" stroke="#166534" stroke-width="3" />
+        <circle cx="72" cy="28" r="9" fill="#86EFAC" stroke="#166534" stroke-width="3" />
+        <circle cx="38" cy="48" r="3" fill="#166534" />
+        <circle cx="62" cy="48" r="3" fill="#166534" />
+        <circle cx="30" cy="54" r="3" fill="#FCA5A5" opacity="0.8" />
+        <circle cx="70" cy="54" r="3" fill="#FCA5A5" opacity="0.8" />
+        <path d="M47 54 L53 54 C53 56, 52 57, 50 57 C48 57, 47 56, 47 54 Z" fill="#166534" />
+        <path d="M45 60 Q50 63 55 60" stroke="#166534" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      </svg>
+      <span class="font-quicksand font-bold text-sami-forest text-lg tracking-wide">Sami</span>
+    </div>
+    <a href="#breathing-zone"
+      class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold font-quicksand text-sami-forest bg-white/60 hover:bg-sami-yellow/80 hover:scale-105 active:scale-95 border border-white/60 shadow-sm transition-all duration-300">
+      <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+      <span>Respirar ahora</span>
+    </a>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="welcome" class="min-h-[85vh] flex flex-col justify-center items-center py-8 md:py-16 text-center relative">
+    
+    <!-- Quokka 1-A (Izquierda): Te ves tan linda como siempre -->
+    <div class="absolute top-[15%] left-2 lg:-left-16 xl:-left-24 opacity-[0.16] pointer-events-none animate-float hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="30" cy="30" r="10" />
+        <circle cx="70" cy="30" r="10" />
+        <path d="M50 40 C30 40 20 50 20 70 C20 85 35 90 50 90 C65 90 80 85 80 70 C80 50 70 40 50 40 Z" fill="#FAF6EE"/>
+        <circle cx="50" cy="52" r="18" fill="#FDFBF7" stroke="#166534" stroke-width="2"/>
+        <circle cx="43" cy="48" r="2.5" fill="#166534"/>
+        <circle cx="57" cy="48" r="2.5" fill="#166534"/>
+        <path d="M48 53 L52 53 C52 55 48 55 48 53 Z" fill="#166534"/>
+        <path d="M46 57 Q50 60 54 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M38 72 Q50 67 48 78" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 72 Q50 67 52 78" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 78 Q50 70 54 68" stroke="#86EFAC" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Te ves tan linda como siempre</span>
+    </div>
+
+    <!-- Quokka 1-B (Derecha): Respira hondo -->
+    <div class="absolute top-[45%] right-2 lg:-right-16 xl:-right-24 opacity-[0.16] pointer-events-none animate-float-delayed hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="26" cy="26" r="10" />
+        <circle cx="74" cy="26" r="10" />
+        <path d="M15,50 Q10,78 50,86 Q90,78 85,50 C85,25 15,25 15,50 Z" fill="#FAF6EE"/>
+        <path d="M32 46 Q38 41 44 46" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M56 46 Q62 41 68 46" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M47 51 L53 51 C53 53 52 54 50 54 C48 54 47 53 47 51 Z" fill="#166534"/>
+        <path d="M44 57 Q50 61 56 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28" cy="54" r="4.5" fill="#FFA5A5" opacity="0.6" stroke="none"/>
+        <circle cx="72" cy="54" r="4.5" fill="#FFA5A5" opacity="0.6" stroke="none"/>
+        <path d="M83 60 Q94 50 90 40" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Respira hondo</span>
+    </div>
+
+    <!-- Badge Superior (Mejorado para contraste y accesibilidad con verde hoja y verde bosque) -->
+    <div
+      class="inline-flex items-center gap-2 px-4.5 py-2 rounded-full bg-sami-green/80 border border-sami-leaf/80 shadow-soft text-sami-forest text-xs md:text-sm font-bold font-quicksand mb-8 animate-pulse">
+      <i data-lucide="sparkles" class="w-4 h-4 text-sami-forest"></i>
+      <span>Un Espacio para Ti</span>
+    </div>
+
+    <!-- Título de Bienvenida (Opción A: Resaltado orgánico estilo pincelada acuarela en SVG) -->
+    <h1
+      class="text-4xl md:text-6xl font-quicksand font-bold text-sami-forest tracking-tight leading-tight max-w-3xl mb-6">
+      Un pequeño rincón de
+      <span class="relative inline-block px-2">
+        <span class="relative z-10 text-sami-forest">paz</span>
+        <svg
+          class="absolute -left-1.5 -right-1.5 bottom-1 w-[calc(100%+12px)] h-4 md:h-6 text-sami-yellowGlow/70 -z-10 fill-current opacity-90"
+          viewBox="0 0 100 20" preserveAspectRatio="none">
+          <path d="M0,13 Q30,5 60,10 T100,12 L98,18 Q60,15 30,17 Z" />
+        </svg>
+      </span>
+      para ti
+    </h1>
+
+    <!-- Subtítulo cálido con mayor separación vertical (Padding ampliado) -->
+    <p class="text-base md:text-xl text-sami-text/90 font-light max-w-2xl leading-relaxed mb-16 md:mb-20 font-inter">
+      Te regalo este espacio, diseñado con un solo propósito: recordarte lo increíble que eres, darte un momento para
+      respirar profundo y acompañarte de lejitos momentaneamente en tu día a día.
+    </p>
+
+    <!-- Consola Unificada de Medios (Quokka + Reproductor Integrados en una sola tarjeta flotante) -->
+    <div
+      class="relative w-full max-w-md mx-auto mb-10 group rounded-[36px] bg-white/75 backdrop-blur-md p-6 shadow-[0_25px_60px_-15px_rgba(133,77,14,0.14)] hover:shadow-[0_35px_70px_-15px_rgba(22,101,52,0.22)] border-2 border-white/80 transition-all duration-500 ease-in-out">
+      <!-- Resplandor ambiental de fondo (Neumorfismo/Glow) -->
+      <div
+        class="absolute -inset-1 bg-gradient-to-tr from-sami-yellow/30 to-sami-green/30 rounded-[38px] blur-xl opacity-80 -z-10 group-hover:scale-102 transition-transform duration-700">
+      </div>
+
+      <!-- 1. Imagen del Quokka con bordes redondeados y sombra sutil -->
+      <div
+        class="relative w-full aspect-square rounded-[28px] overflow-hidden border-2 border-white shadow-sm bg-sami-sand mb-6">
+        <img src="image_e1de6b.jpg" alt="Un Quokka sonriente recordándote paz"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
+          onerror="this.style.display='none'; document.getElementById('image-placeholder').style.display='flex';">
+
+        <!-- Fallback Estético si la imagen física no se ha cargado aún -->
+        <div id="image-placeholder"
+          class="absolute inset-0 bg-gradient-to-br from-sami-yellow/40 to-sami-green/40 flex-col items-center justify-center hidden p-6 text-center">
+          <svg viewBox="0 0 100 100" class="w-24 h-24 mb-4 drop-shadow-md text-sami-forest opacity-80 animate-float">
+            <!-- Dibujo de un Quokka minimalista sonriente de soporte en SVG -->
+            <circle cx="50" cy="50" r="40" fill="#FEF08A" stroke="#854D0E" stroke-width="2" />
+            <!-- Orejas -->
+            <circle cx="24" cy="22" r="10" fill="#FDE047" stroke="#854D0E" stroke-width="2" />
+            <circle cx="76" cy="22" r="10" fill="#FDE047" stroke="#854D0E" stroke-width="2" />
+            <circle cx="24" cy="22" r="6" fill="#FEF9C3" />
+            <circle cx="76" cy="22" r="6" fill="#FEF9C3" />
+            <!-- Ojos -->
+            <circle cx="38" cy="45" r="3.5" fill="#374151" />
+            <circle cx="62" cy="45" r="3.5" fill="#374151" />
+            <!-- Mejillas rosadas -->
+            <circle cx="30" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+            <circle cx="70" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+            <!-- Nariz y Boca -->
+            <path d="M47 51 L53 51 C53 53, 52 55, 50 55 C48 55, 47 53, 47 51 Z" fill="#374151" />
+            <path d="M45 57 Q50 61 55 57" stroke="#374151" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+          <p class="font-quicksand font-bold text-sami-forest text-sm">El Quokka de la Paz</p>
+          <p class="text-xs text-sami-forest/70 mt-1 max-w-[200px]">Coloca tu imagen <code
+              class="bg-white/80 px-1 py-0.5 rounded text-[10px]">image_e1de6b.jpg</code> en esta carpeta para verla
+            aquí</p>
+        </div>
+      </div>
+
+      <!-- 2. Reproductor de Audio Integrado en la misma tarjeta -->
+      <div
+        class="w-full bg-sami-cream/90 backdrop-blur-sm rounded-[24px] p-4.5 border border-white/60 shadow-sm flex flex-col gap-3.5">
+
+        <!-- Fila Superior: Info de Pista y Botones -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <!-- Visualizador de ondas sonoras -->
+            <div class="w-8 h-8 rounded-lg bg-sami-yellow/85 flex items-center justify-center shrink-0 shadow-sm">
+              <div id="music-wave-container" class="flex items-end justify-center gap-[2.5px] h-5 w-5">
+                <div class="wave-bar !bg-sami-forest"></div>
+                <div class="wave-bar !bg-sami-forest"></div>
+                <div class="wave-bar !bg-sami-forest"></div>
+                <div class="wave-bar !bg-sami-forest"></div>
+                <div class="wave-bar !bg-sami-forest"></div>
+              </div>
+            </div>
+            <div class="text-left overflow-hidden">
+              <h4 class="text-xs font-bold text-sami-forest truncate font-quicksand tracking-wide uppercase">Caja de
+                Música</h4>
+              <p class="text-[9px] text-sami-text/70 truncate font-light font-inter">Melodía Relajante (song.mp3)</p>
+            </div>
+          </div>
+
+          <!-- Audio HTML5 oculto -->
+          <audio id="bg-audio" src="./assets/song.mp3" preload="metadata" loop></audio>
+
+          <!-- Botones de Acción (Mute y Play/Pause) -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleMute()"
+              class="w-8.5 h-8.5 rounded-full bg-white hover:bg-sami-yellow/60 text-sami-forest flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-all duration-300"
+              aria-label="Mutear o Desmutear">
+              <i id="volume-icon" data-lucide="volume-2" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <button id="play-btn" onclick="togglePlay()"
+              class="w-9.5 h-9.5 rounded-full bg-sami-forest hover:bg-sami-forest/90 text-white flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all duration-300"
+              aria-label="Reproducir o Pausar">
+              <i id="play-icon" data-lucide="play" class="w-4.5 h-4.5 fill-white"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila Central: Barra de Progreso y Tiempos -->
+        <div class="flex items-center gap-2 w-full">
+          <span id="audio-time-current" class="text-[9px] font-bold text-sami-forest/80 font-mono">0:00</span>
+          <div class="relative flex-1 group h-4 flex items-center cursor-pointer" id="progress-container">
+            <div
+              class="w-full h-1 bg-sami-sand rounded-full relative overflow-hidden group-hover:h-1.5 transition-all duration-300">
+              <div id="audio-progress"
+                class="h-full bg-sami-clay rounded-full w-0 transition-all duration-100 ease-out"></div>
+            </div>
+            <input type="range" id="audio-slider" min="0" max="100" value="0"
+              class="absolute w-full h-full opacity-0 cursor-pointer">
+          </div>
+          <span id="audio-time-total" class="text-[9px] font-bold text-sami-forest/80 font-mono">0:00</span>
+        </div>
+
+        <!-- Fila Inferior: Dedicatoria y Deslizador de volumen (Sutil e integrado) -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-sami-sand/50">
+          <span class="text-[10px] font-bold font-quicksand text-sami-clay/90 italic animate-pulse">Espero te guste tu
+            canción 🎵</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[9px] font-bold font-quicksand text-sami-forest/80">Volumen:</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="80"
+              class="w-24 h-1 bg-sami-sand rounded-full accent-sami-clay cursor-pointer">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Globo de Diálogo Dinámico (Interactivo con saludos por hora) -->
+    <div
+      class="glass-panel rounded-2xl px-6 py-4 shadow-soft max-w-md border border-white hover-wiggle transition-all duration-300 mb-8 cursor-pointer relative"
+      onclick="triggerConfetti()">
+      <div
+        class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-3 bg-white/70 border-t border-r border-white/50 rotate-[-45deg] hidden md:block">
+      </div>
+      <p
+        class="text-sm font-semibold font-quicksand text-sami-forest uppercase tracking-widest mb-1 flex items-center justify-center gap-1.5">
+        <i data-lucide="heart" class="w-3.5 h-3.5 fill-sami-clay stroke-sami-clay"></i>
+        <span>Mensaje del Quokka</span>
+      </p>
+      <p id="dynamic-greeting" class="text-base text-sami-text font-medium italic">
+        "¡Hola! Qué alegría tan grande tenerte aquí hoy."
+      </p>
+      <span class="text-[10px] text-sami-forest/60 mt-2 block">(Haz clic aquí para enviarte un abrazito de
+        confeti)</span>
+    </div>
+    <a href="#validation-cards"
+      class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white hover:bg-sami-yellow/80 text-sami-forest shadow-soft hover:shadow-soft-hover hover:scale-110 transition-all duration-300 mt-2">
+      <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
+    </a>
+
+  </section>
+
+  <!-- Divisor Decorativo Minimalista de Quokka -->
+  <div class="flex items-center justify-center gap-4 py-8 opacity-45 select-none pointer-events-none">
+    <div class="w-20 h-[1.5px] bg-gradient-to-r from-transparent to-sami-forest/30"></div>
+    <svg viewBox="0 0 100 100" class="w-6 h-6 text-sami-forest fill-sami-yellowGlow">
+      <circle cx="50" cy="50" r="38" fill="#FDFBF7" stroke="currentColor" stroke-width="5" />
+      <circle cx="28" cy="28" r="9" fill="#FDFBF7" stroke="currentColor" stroke-width="4" />
+      <circle cx="72" cy="28" r="9" fill="#FDFBF7" stroke="currentColor" stroke-width="4" />
+      <circle cx="38" cy="48" r="3" fill="currentColor" />
+      <circle cx="62" cy="48" r="3" fill="currentColor" />
+      <path d="M45 60 Q50 63 55 60" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" />
+    </svg>
+    <div class="w-20 h-[1.5px] bg-gradient-to-l from-transparent to-sami-forest/30"></div>
+  </div>
+
+  <!-- 2. GRID DE VALIDACIÓN -->
+  <section id="validation-cards" class="py-16 md:py-24 scroll-mt-6 relative">
+    
+    <!-- Quokka 2-A (Izquierda): Eres suficiente -->
+    <div class="absolute top-[25%] left-2 lg:-left-20 xl:-left-28 opacity-[0.16] pointer-events-none animate-float hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="30" cy="30" r="10" />
+        <circle cx="70" cy="30" r="10" />
+        <path d="M50 40 C30 40 20 50 20 70 C20 85 35 90 50 90 C65 90 80 85 80 70 C80 50 70 40 50 40 Z" fill="#FAF6EE"/>
+        <circle cx="50" cy="52" r="18" fill="#FDFBF7" stroke="#166534" stroke-width="2"/>
+        <circle cx="43" cy="48" r="2.5" fill="#166534"/>
+        <circle cx="57" cy="48" r="2.5" fill="#166534"/>
+        <path d="M48 53 L52 53 C52 55 48 55 48 53 Z" fill="#166534"/>
+        <path d="M46 57 Q50 60 54 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="35" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="65" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Eres suficiente</span>
+    </div>
+
+    <!-- Quokka 2-B (Derecha): Tu sonrisa es luz -->
+    <div class="absolute top-[60%] right-2 lg:-right-20 xl:-right-28 opacity-[0.16] pointer-events-none animate-float-delayed hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="26" cy="26" r="10" />
+        <circle cx="74" cy="26" r="10" />
+        <path d="M15,50 Q10,78 50,86 Q90,78 85,50 C85,25 15,25 15,50 Z" fill="#FAF6EE"/>
+        <circle cx="38" cy="45" r="3" fill="#166534" />
+        <circle cx="62" cy="45" r="3" fill="#166534" />
+        <path d="M47 51 L53 51 C53 53 52 54 50 54 C48 54 47 53 47 51 Z" fill="#166534"/>
+        <path d="M44 57 Q50 61 56 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="30" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+        <circle cx="70" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Tu sonrisa es luz</span>
+    </div>
+
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-quicksand font-bold text-sami-forest mb-4">Palabras que mereces recordar</h2>
+      <p class="text-sami-text/80 font-light">
+        A veces la vida va demasiado aprisa y se nos olvida apreciar lo que llevamos dentro. Tómate un segundo para
+        asimilar estas verdades sobre ti.
+      </p>
+    </div>
+
+    <!-- Grid responsivo -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+      <!-- Tarjeta 1: Corazón de Pollito -->
+      <div
+        class="glass-card rounded-[28px] p-8 shadow-soft hover:shadow-soft-hover hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col items-center text-center group border-t-4 border-t-sami-yellow">
+        <div
+          class="w-14 h-14 rounded-full bg-sami-yellow/60 flex items-center justify-center text-sami-clay mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm">
+          <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-quicksand font-bold text-sami-forest mb-4">Corazón de Pollito</h3>
+        <p class="text-sami-text/95 font-light leading-relaxed text-sm md:text-base">
+          Tienes un corazón de pollito que sabe dar calor y empatía a quienes te rodean. Tu sensibilidad es una de tus
+          mayores virtudes y tu superpoder más bonito.
+        </p>
+      </div>
+
+      <!-- Tarjeta 2: Suficiencia -->
+      <div
+        class="glass-card rounded-[28px] p-8 shadow-soft hover:shadow-soft-hover hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col items-center text-center group border-t-4 border-t-sami-peach">
+        <div
+          class="w-14 h-14 rounded-full bg-sami-peach flex items-center justify-center text-sami-clay mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-quicksand font-bold text-sami-forest mb-4">Eres Suficiente</h3>
+        <p class="text-sami-text/95 font-light leading-relaxed text-sm md:text-base">
+          En caso de que hoy lo hayas olvidado o alguien te haya hecho dudar: eres más que suficiente, exactamente tal y
+          como eres en este mismo instante.
+        </p>
+      </div>
+
+      <!-- Tarjeta 3: Amabilidad -->
+      <div
+        class="glass-card rounded-[28px] p-8 shadow-soft hover:shadow-soft-hover hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col items-center text-center group border-t-4 border-t-sami-green">
+        <div
+          class="w-14 h-14 rounded-full bg-sami-green flex items-center justify-center text-sami-forest mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-quicksand font-bold text-sami-forest mb-4">Tu Amabilidad</h3>
+        <p class="text-sami-text/95 font-light leading-relaxed text-sm md:text-base">
+          La delicadeza con la que tratas a las personas y tu calidez hacen que el mundo sea un lugar muchísimo más
+          bonito, habitable y esperanzador para todos.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. ZONA DE GROUNDING - RESPIRACIÓN GUIADA -->
+  <section id="breathing-zone" class="py-16 md:py-24 scroll-mt-6 relative">
+    
+    <!-- Quokka 3-A (Izquierda): Todo a su tiempo -->
+    <div class="absolute top-[25%] left-2 lg:-left-16 xl:-left-24 opacity-[0.16] pointer-events-none animate-float hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="30" cy="30" r="10" />
+        <circle cx="70" cy="30" r="10" />
+        <path d="M50 40 C30 40 20 50 20 70 C20 85 35 90 50 90 C65 90 80 85 80 70 C80 50 70 40 50 40 Z" fill="#FAF6EE"/>
+        <circle cx="50" cy="52" r="18" fill="#FDFBF7" stroke="#166534" stroke-width="2"/>
+        <path d="M38 48 Q43 45 45 49" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 48 Q57 45 55 49" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M48 53 L52 53 C52 55 48 55 48 53 Z" fill="#166534"/>
+        <path d="M46 57 Q50 60 54 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="33" cy="53" r="3.5" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="67" cy="53" r="3.5" fill="#FCA5A5" opacity="0.6"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Todo a su tiempo</span>
+    </div>
+
+    <!-- Quokka 3-B (Derecha): Un paso a la vez -->
+    <div class="absolute top-[60%] right-2 lg:-right-16 xl:-right-24 opacity-[0.16] pointer-events-none animate-float-delayed hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="26" cy="26" r="10" />
+        <circle cx="74" cy="26" r="10" />
+        <path d="M15,50 Q10,78 50,86 Q90,78 85,50 C85,25 15,25 15,50 Z" fill="#FAF6EE"/>
+        <path d="M28 46 Q33 42 38 46" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 46 Q67 42 72 46" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M47 51 L53 51 C53 53 52 54 50 54 C48 54 47 53 47 51 Z" fill="#166534"/>
+        <path d="M44 57 Q50 61 56 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28" cy="54" r="4.5" fill="#FFA5A5" opacity="0.6" stroke="none"/>
+        <circle cx="72" cy="54" r="4.5" fill="#FFA5A5" opacity="0.6" stroke="none"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Un paso a la vez</span>
+    </div>
+
+    <div
+      class="glass-panel rounded-[32px] p-8 md:p-12 shadow-soft border border-white text-center relative overflow-hidden max-w-4xl mx-auto">
+
+      <!-- Luces decorativas en la sección de respiración -->
+      <div class="absolute -top-10 -left-10 w-40 h-40 bg-sami-yellow/30 rounded-full blur-2xl pointer-events-none">
+      </div>
+      <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-sami-green/30 rounded-full blur-2xl pointer-events-none">
+      </div>
+
+      <div class="relative z-10 flex flex-col items-center">
+        <span
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sami-green text-sami-forest text-xs font-semibold uppercase tracking-wider mb-4">
+          <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+          <span>Espacio de Grounding</span>
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-quicksand font-bold text-sami-forest mb-4">Un Momento para Respirar</h2>
+        <p class="text-sami-text/80 font-light max-w-lg mb-12 text-sm md:text-base">
+          Si sientes agobio o simplemente quieres centrar tus pensamientos, sigue el ritmo del círculo. Respira profundo
+          con nosotros.
+        </p>
+
+        <!-- Componente Interactivo de Respiración -->
+        <div class="relative w-64 h-64 flex items-center justify-center mb-10">
+          <!-- Halo externo estático -->
+          <div class="absolute w-56 h-56 rounded-full border border-sami-forest/10"></div>
+          <!-- Círculo animado principal -->
+          <div id="breathing-circle"
+            class="breathing-pulse absolute w-36 h-36 rounded-full bg-gradient-to-br from-sami-yellow to-sami-green flex flex-col items-center justify-center text-sami-forest shadow-glow-yellow transition-all duration-300">
+            <i data-lucide="flower" class="w-8 h-8 mb-1 animate-spin" style="animation-duration: 20s;"></i>
+            <span id="breathing-action" class="font-quicksand font-bold text-lg tracking-wide select-none">Inhala</span>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso Visual de la Respiración -->
+        <div class="w-full max-w-xs h-1.5 bg-sami-sand rounded-full overflow-hidden mb-4 relative border border-white">
+          <div id="breathing-bar" class="h-full bg-sami-forest rounded-full transition-all duration-100 ease-linear"
+            style="width: 0%;"></div>
+        </div>
+
+        <p id="breathing-tip" class="text-xs text-sami-forest/80 font-light max-w-sm italic">
+          El círculo te guiará: Inhala en 4s, mantén por 4s, exhala en 4s.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECCIÓN DE POESÍA Y TEXTOS CORTOS -->
+  <section id="poetry" class="py-16 md:py-24 text-center scroll-mt-6 relative">
+    
+    <!-- Quokka 4-A (Izquierda): Llevas luz dentro -->
+    <div class="absolute top-[25%] left-2 lg:-left-16 xl:-left-24 opacity-[0.16] pointer-events-none animate-float hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="30" cy="30" r="10" />
+        <circle cx="70" cy="30" r="10" />
+        <path d="M50 40 C30 40 20 50 20 70 C20 85 35 90 50 90 C65 90 80 85 80 70 C80 50 70 40 50 40 Z" fill="#FAF6EE"/>
+        <circle cx="50" cy="52" r="18" fill="#FDFBF7" stroke="#166534" stroke-width="2"/>
+        <circle cx="43" cy="48" r="2.5" fill="#166534"/>
+        <circle cx="57" cy="48" r="2.5" fill="#166534"/>
+        <path d="M48 53 L52 53 C52 55 48 55 48 53 Z" fill="#166534"/>
+        <path d="M46 57 Q50 60 54 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="35" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="65" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Llevas luz dentro</span>
+    </div>
+
+    <!-- Quokka 4-B (Derecha): La bondad aún existe -->
+    <div class="absolute top-[60%] right-2 lg:-right-16 xl:-right-24 opacity-[0.16] pointer-events-none animate-float-delayed hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="26" cy="26" r="10" />
+        <circle cx="74" cy="26" r="10" />
+        <path d="M15,50 Q10,78 50,86 Q90,78 85,50 C85,25 15,25 15,50 Z" fill="#FAF6EE"/>
+        <circle cx="38" cy="45" r="3" fill="#166534" />
+        <circle cx="62" cy="45" r="3" fill="#166534" />
+        <path d="M47 51 L53 51 C53 53 52 54 50 54 C48 54 47 53 47 51 Z" fill="#166534"/>
+        <path d="M44 57 Q50 61 56 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="30" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+        <circle cx="70" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">La bondad aún existe</span>
+    </div>
+
+    <div class="relative glass-card rounded-[32px] p-10 md:p-14 shadow-soft border border-white overflow-hidden max-w-3xl mx-auto">
+
+      <!-- Icono de comillas gigante de fondo para estilo editorial premium -->
+      <div
+        class="absolute top-4 left-6 text-sami-yellow/30 pointer-events-none select-none font-serif text-[180px] leading-none opacity-40">
+        “
+      </div>
+      <div
+        class="absolute bottom-4 right-6 transform rotate-180 text-sami-green/30 pointer-events-none select-none font-serif text-[180px] leading-none opacity-40">
+        “
+      </div>
+
+      <div class="relative z-10">
+        <i data-lucide="quote" class="w-8 h-8 mx-auto text-sami-clay opacity-50 mb-6"></i>
+
+        <!-- Contenedor del poema con transiciones fluidas de Javascript -->
+        <blockquote class="min-h-[140px] flex items-center justify-center">
+          <div id="poem-text"
+            class="fade-transition fade-in text-lg md:text-2xl font-quicksand font-medium text-sami-forest leading-relaxed italic">
+            "Que nunca se apague esa luz tan tuya, esa forma tan genuina y transparente de ver, sentir y cuidar el
+            mundo."
+          </div>
+        </blockquote>
+
+        <cite id="poem-author"
+          class="fade-transition fade-in block mt-6 text-xs md:text-sm font-semibold text-sami-clay uppercase tracking-widest not-italic">
+          — Rincón del Alma
+        </cite>
+
+        <!-- Botones de Navegación del Poema -->
+        <div class="flex items-center justify-center gap-4 mt-10">
+          <button onclick="prevPoem()"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-sami-yellow/60 border border-sami-sand text-sami-forest hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm"
+            aria-label="Texto anterior">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <span id="poem-counter" class="text-xs font-semibold text-sami-forest/60 font-quicksand">1 de 4</span>
+          <button onclick="nextPoem()"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-sami-yellow/60 border border-sami-sand text-sami-forest hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm"
+            aria-label="Texto siguiente">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACCIÓN ESPECIAL: EL BUZÓN QUOKKA & MURO DE BIENESTAR -->
+  <section id="quokka-mailbox" class="py-16 md:py-24 scroll-mt-6 relative">
+    
+    <!-- Quokka 5-A (Izquierda): Tu calma es un refugio -->
+    <div class="absolute top-[25%] left-2 lg:-left-16 xl:-left-24 opacity-[0.16] pointer-events-none animate-float hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="30" cy="30" r="10" />
+        <circle cx="70" cy="30" r="10" />
+        <path d="M50 40 C30 40 20 50 20 70 C20 85 35 90 50 90 C65 90 80 85 80 70 C80 50 70 40 50 40 Z" fill="#FAF6EE"/>
+        <circle cx="50" cy="52" r="18" fill="#FDFBF7" stroke="#166534" stroke-width="2"/>
+        <circle cx="43" cy="48" r="2.5" fill="#166534"/>
+        <path d="M54 48 Q58 45 60 48" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M48 53 L52 53 C52 55 48 55 48 53 Z" fill="#166534"/>
+        <path d="M46 57 Q50 60 54 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="35" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="65" cy="54" r="3" fill="#FCA5A5" opacity="0.6"/>
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Tu calma es un refugio</span>
+    </div>
+
+    <!-- Quokka 5-B (Derecha): Gracias por ser tú -->
+    <div class="absolute top-[60%] right-2 lg:-right-16 xl:-right-24 opacity-[0.16] pointer-events-none animate-float-delayed hidden lg:flex flex-col items-center select-none w-32">
+      <svg width="65" height="65" viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="2.5">
+        <circle cx="26" cy="26" r="10" />
+        <circle cx="74" cy="26" r="10" />
+        <path d="M15,50 Q10,78 50,86 Q90,78 85,50 C85,25 15,25 15,50 Z" fill="#FAF6EE"/>
+        <circle cx="38" cy="45" r="3" fill="#166534" />
+        <circle cx="62" cy="45" r="3" fill="#166534" />
+        <path d="M47 51 L53 51 C53 53 52 54 50 54 C48 54 47 53 47 51 Z" fill="#166534"/>
+        <path d="M44 57 Q50 61 56 57" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="30" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+        <circle cx="70" cy="53" r="4.5" fill="#FCA5A5" opacity="0.6" />
+      </svg>
+      <span class="font-quicksand font-bold text-[10px] tracking-wide text-sami-forest text-center mt-2 leading-tight">Gracias por ser tú</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto">
+
+      <!-- Lado Izquierdo: El Buzón Quokka (Interacción directa) -->
+      <div
+        class="glass-panel rounded-[32px] p-8 md:p-10 shadow-soft border border-white flex flex-col justify-between items-center text-center relative overflow-hidden group">
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-sami-yellow/40 rounded-full blur-2xl pointer-events-none">
+        </div>
+
+        <div class="relative z-10 w-full flex flex-col items-center">
+          <div
+            class="w-14 h-14 rounded-full bg-sami-yellow/60 flex items-center justify-center text-sami-clay mb-6 group-hover:rotate-12 transition-transform duration-500">
+            <i data-lucide="mail-open" class="w-6 h-6"></i>
+          </div>
+
+          <h3 class="text-2xl font-quicksand font-bold text-sami-forest mb-3">Mensajito Sorpresa 📮</h3>
+          <p class="text-sami-text/80 font-light text-sm leading-relaxed mb-6">
+            ¿Necesitas una palabra de apoyo o un empujoncito en este instante? Abre un sobre del Quokka.
+          </p>
+
+          <!-- Carta Sorpresa Revelada con animación fluida -->
+          <div id="surprise-envelope"
+            class="w-full bg-white/60 border border-sami-yellow rounded-2xl p-5 min-h-[110px] flex items-center justify-center transition-all duration-500 scale-95 opacity-0 pointer-events-none mb-6">
+            <p id="surprise-text"
+              class="text-sm md:text-base font-medium italic text-sami-clay font-quicksand leading-relaxed">
+              El mensajito aparecerá aquí...
+            </p>
+          </div>
+        </div>
+
+        <button id="open-envelope-btn" onclick="revealSurpriseMessage()"
+          class="relative z-10 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sami-yellowGlow to-sami-yellow text-sami-forest font-quicksand font-bold shadow-soft hover:shadow-soft-hover hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          <span>Abrir Carta del Quokka</span>
+        </button>
+      </div>
+
+      <!-- Lado Derecho: El Muro de Agradecimientos de Luz -->
+      <div
+        class="glass-panel rounded-[32px] p-8 md:p-10 shadow-soft border border-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-sami-green/40 rounded-full blur-2xl pointer-events-none">
+        </div>
+
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-sami-green flex items-center justify-center text-sami-forest">
+              <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-quicksand font-bold text-sami-forest">Tu Rincón de Gratitud</h3>
+          </div>
+
+          <p class="text-sami-text/80 font-light text-xs md:text-sm leading-relaxed mb-6">
+            Escribe algo bonito que te haya pasado hoy o algo por lo que estés agradecido/a. Quedará guardado en tu
+            navegador como un ancla de luz.
+          </p>
+
+          <!-- Input/Textarea de Gratitud -->
+          <div class="mb-4">
+            <textarea id="gratitude-input" rows="3"
+              placeholder="Agradezco por la brisa suave, un café calientito, una sonrisa..."
+              class="w-full rounded-2xl border-none bg-white/50 p-4 text-sm text-sami-text placeholder-sami-text/40 shadow-inner focus:ring-2 focus:ring-sami-leaf focus:bg-white transition-all duration-300 outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-3">
+          <button onclick="saveGratitude()"
+            class="w-full py-3 px-6 rounded-2xl bg-sami-forest text-white font-quicksand font-semibold hover:bg-sami-forest/90 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2">
+            <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
+            <span>Guardar Agradecimiento</span>
+          </button>
+
+          <!-- Visor del último agradecimiento guardado -->
+          <div id="saved-gratitude-container"
+            class="hidden text-left bg-white/40 border border-sami-green rounded-xl p-3 text-xs text-sami-forest">
+            <span class="font-bold block mb-1">Último recuerdo guardado:</span>
+            <p id="saved-gratitude-text" class="italic font-light">"..."</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- SCRIPTING LÓGICO DE LA SPA -->
+<script>
+  // Inicializar Lucide Icons
+  lucide.createIcons();
+
+  /* ==========================================
+     1. SALUDO DINÁMICO & CONFETI
+     ========================================== */
+  function updateGreeting() {
+    const now = new Date();
+    const hours = now.getHours();
+    const greetingElement = document.getElementById('dynamic-greeting');
+
+    let message = "";
+    if (hours >= 6 && hours < 12) {
+      message = '"¡Buenos días, sol! Que este nuevo amanecer te recuerde que tu luz es única y necesaria. Comienza el día con calma."';
+    } else if (hours >= 12 && hours < 18) {
+      message = '"¡Qué alegría verte por aquí esta tarde! Recuerda regalarte un respiro en medio de tus tareas. Lo estás haciendo de maravilla."';
+    } else if (hours >= 18 && hours < 23) {
+      message = '"Buenas tardes-noches. El día va terminando, es hora de ir soltando las cargas. Gracias por todo tu esfuerzo de hoy."';
+    } else {
+      message = '"Buenas noches, alma noble. Es momento de apagar el ruido del mundo y descansar profundamente. Eres valioso/a."';
+    }
+    greetingElement.innerHTML = message;
+  }
+
+  // Ejecutar al cargar la página
+  updateGreeting();
+
+  // Trigger de Confeti Lindo
+  function triggerConfetti() {
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#FEF08A', '#DCFCE7', '#86EFAC', '#FFEDD5', '#FFFFFF']
+    });
+  }
+
+  /* ==========================================
+     2. RESPIRACIÓN GUIADA (ZONA DE GROUNDING)
+     ========================================== */
+  const breathingCircle = document.getElementById('breathing-circle');
+  const breathingAction = document.getElementById('breathing-action');
+  const breathingBar = document.getElementById('breathing-bar');
+
+  let breathTime = 0;
+  const intervalTime = 100; // actualiza cada 100ms
+  const totalCycleTime = 12000; // ciclo completo de 12 segundos
+
+  function runBreathingGuide() {
+    breathTime = (breathTime + intervalTime) % totalCycleTime;
+    const progressPercent = (breathTime / totalCycleTime) * 100;
+    breathingBar.style.width = `${progressPercent}%`;
+
+    if (breathTime < 4000) {
+      // Inhala (0s - 4s)
+      breathingAction.innerText = "Inhala";
+      breathingCircle.classList.remove('shadow-glow-green');
+      breathingCircle.classList.add('shadow-glow-yellow');
+      breathingCircle.style.background = "linear-gradient(135deg, #FEF08A 0%, #FEF9C3 100%)";
+    } else if (breathTime >= 4000 && breathTime < 8000) {
+      // Mantén (4s - 8s)
+      breathingAction.innerText = "Mantén";
+      breathingCircle.style.background = "linear-gradient(135deg, #FEF9C3 0%, #E2F1E7 100%)";
+    } else {
+      // Exhala (8s - 12s)
+      breathingAction.innerText = "Exhala";
+      breathingCircle.classList.remove('shadow-glow-yellow');
+      breathingCircle.classList.add('shadow-glow-green');
+      breathingCircle.style.background = "linear-gradient(135deg, #E2F1E7 0%, #86EFAC 100%)";
+    }
+  }
+
+  // Correr guía de respiración
+  setInterval(runBreathingGuide, intervalTime);
+
+  /* ==========================================
+     3. SECCIÓN DE POESÍA / TEXTOS CORTOS
+     ========================================== */
+  const poems = [
+    {
+      text: '"Que nunca se apague esa luz tan tuya, esa forma tan genuina y transparente de ver, sentir y cuidar el mundo."',
+      author: "— Rincón del Alma"
+    },
+    {
+      text: '"A veces, la magia más bonita reside en las almas más nobles y en los corazones que regalan calma sin pedir nada a cambio."',
+      author: "— Refugio de Paz"
+    },
+    {
+      text: '"Tu presencia silenciosa es un refugio de paz; tu sensibilidad es el recordatorio de que la bondad aún respira en este mundo."',
+      author: "— Versos del Quokka"
+    },
+    {
+      text: '"Eres como ese primer rayo de sol cálido filtrándose entre los árboles después de una noche fresca de tormenta. Gracias por existir."',
+      author: "— Calidez Sincera"
+    },
+    {
+      text: '"Recuerda que primero estás tú, después tu y al final tú "',
+      author: "— Oliv"
+    }
+  ];
+
+  let currentPoemIndex = 0;
+  const poemText = document.getElementById('poem-text');
+  const poemAuthor = document.getElementById('poem-author');
+  const poemCounter = document.getElementById('poem-counter');
+
+  function updatePoem(index) {
+    // Añadir clase fade-out para desvanecimiento fluido
+    poemText.classList.remove('fade-in');
+    poemText.classList.add('fade-out');
+    poemAuthor.classList.remove('fade-in');
+    poemAuthor.classList.add('fade-out');
+
+    setTimeout(() => {
+      poemText.innerText = poems[index].text;
+      poemAuthor.innerText = poems[index].author;
+      poemCounter.innerText = `${index + 1} de ${poems.length}`;
+
+      // Remover fade-out y añadir fade-in para entrada fluida
+      poemText.classList.remove('fade-out');
+      poemText.classList.add('fade-in');
+      poemAuthor.classList.remove('fade-out');
+      poemAuthor.classList.add('fade-in');
+    }, 500);
+  }
+
+  function nextPoem() {
+    currentPoemIndex = (currentPoemIndex + 1) % poems.length;
+    updatePoem(currentPoemIndex);
+  }
+
+  function prevPoem() {
+    currentPoemIndex = (currentPoemIndex - 1 + poems.length) % poems.length;
+    updatePoem(currentPoemIndex);
+  }
+
+  /* ==========================================
+     4. MENSAJITO SORPRESA DEL QUOKKA
+     ========================================== */
+  const surpriseMessages = [
+    "¡Oye! Lo estás haciendo mucho mejor de lo que crees. Respira hondo, vas por buen camino. ✨",
+    "Tu sensibilidad no es debilidad; es una capacidad asombrosa para conectar y sanar. Tómalo con orgullo. 💚",
+    "Está bien no poder con todo todo el tiempo. Permítete descansar y ser vulnerable hoy. Te apoyaré siempre Sami.",
+    "El mundo brilla un poquito más fuerte porque estás en él. Gracias por compartir tu amabilidad Sami. 🌟",
+    "Si nadie te lo ha dicho hoy: Eres sumamente valiosa, y tus esfuerzos diarios, por pequeños que parezcan, cuentan mucho.",
+    "No necesitas ganarte tu derecho a descansar. Tu valor no depende de tu productividad. Relájate un poquito. 🌸",
+    "Tienes una capacidad preciosa para sanar el espacio que habitas. Cuida también tu propio corazón.",
+    "Todo esto fue hecho con mucho cariño para ti, espero te guste un poquito.",
+    "Cuando no sepas que hacer, márcame siempre que quieras, aquí estaré siempre para ti.",
+    "Nunca te compares con nadie, tú eres única y especial."
+  ];
+
+  function revealSurpriseMessage() {
+    const envelope = document.getElementById('surprise-envelope');
+    const surpriseText = document.getElementById('surprise-text');
+
+    // Obtener mensaje al azar
+    const randomIndex = Math.floor(Math.random() * surpriseMessages.length);
+    surpriseText.innerText = `"${surpriseMessages[randomIndex]}"`;
+
+    // Animación fluida de escala y aparición
+    envelope.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+    envelope.classList.add('opacity-100', 'scale-100');
+
+    // Lluvia de estrellitas/confeti para celebrar su autocuidado
+    triggerConfetti();
+
+    // Cambiar texto de botón para incentivar la exploración
+    document.querySelector('#open-envelope-btn span').innerText = "Recibir otro abrazito de palabras";
+  }
+
+  /* ==========================================
+     5. MURO DE GRATITUD (LOCALSTORAGE)
+     ========================================== */
+  const gratitudeInput = document.getElementById('gratitude-input');
+  const savedContainer = document.getElementById('saved-gratitude-container');
+  const savedText = document.getElementById('saved-gratitude-text');
+
+  // Cargar gratitud guardada al iniciar
+  function loadSavedGratitude() {
+    const stored = localStorage.getItem('sami_gratitude');
+    if (stored) {
+      savedText.innerText = `"${stored}"`;
+      savedContainer.classList.remove('hidden');
+    }
+  }
+  loadSavedGratitude();
+
+  function saveGratitude() {
+    const text = gratitudeInput.value.trim();
+    if (!text) {
+      alert("Escribe una frase o pensamiento bonito primero para guardarlo. 🌸");
+      return;
+    }
+
+    localStorage.setItem('sami_gratitude', text);
+    savedText.innerText = `"${text}"`;
+    savedContainer.classList.remove('hidden');
+    gratitudeInput.value = ""; // Limpiar
+
+    // Confeti suave
+    confetti({
+      particleCount: 40,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+    confetti({
+      particleCount: 40,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+  }
+
+  /* ==========================================
+     6. REPRODUCTOR DE AUDIO PERSONALIZADO
+     ========================================== */
+  const audio = document.getElementById('bg-audio');
+  const playBtn = document.getElementById('play-btn');
+  const playIcon = document.getElementById('play-icon');
+  const volumeIcon = document.getElementById('volume-icon');
+  const volumeSlider = document.getElementById('volume-slider');
+  const progress = document.getElementById('audio-progress');
+  const audioSlider = document.getElementById('audio-slider');
+  const currentTimeEl = document.getElementById('audio-time-current');
+  const durationTimeEl = document.getElementById('audio-time-total');
+  const waveBars = document.querySelectorAll('.wave-bar');
+
+  // Manejar Play/Pause
+  function togglePlay() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        updatePlayUI(true);
+      }).catch(err => {
+        console.log("El audio requiere interacción o el archivo ./assets/song.mp3 no existe. Mostrando guía en consola.", err);
+        alert("¡La caja de música está lista! Recuerda colocar tu canción relajante favorita en './assets/song.mp3' para escucharla. 🎵");
+      });
+    } else {
+      audio.pause();
+      updatePlayUI(false);
+    }
+  }
+
+  function updatePlayUI(isPlaying) {
+    if (isPlaying) {
+      playIcon.setAttribute('data-lucide', 'pause');
+      waveBars.forEach(bar => bar.classList.add('wave-bar-active'));
+    } else {
+      playIcon.setAttribute('data-lucide', 'play');
+      waveBars.forEach(bar => bar.classList.remove('wave-bar-active'));
+    }
+    lucide.createIcons();
+  }
+
+  // Actualizar barra de progreso del audio
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = `${percent}%`;
+      audioSlider.value = percent;
+
+      currentTimeEl.innerText = formatTime(audio.currentTime);
+    }
+  });
+
+  // Cargar metadatos para la duración
+  audio.addEventListener('loadedmetadata', () => {
+    durationTimeEl.innerText = formatTime(audio.duration);
+  });
+
+  // Al finalizar, volver a empezar (bucle)
+  audio.addEventListener('ended', () => {
+    audio.currentTime = 0;
+    audio.play();
+  });
+
+  // Permitir scrubbing (arrastrar barra)
+  audioSlider.addEventListener('input', () => {
+    if (audio.duration) {
+      const targetPercent = audioSlider.value;
+      const targetTime = (targetPercent / 100) * audio.duration;
+      audio.currentTime = targetTime;
+      progress.style.width = `${targetPercent}%`;
+    }
+  });
+
+  // Control de volumen
+  volumeSlider.addEventListener('input', () => {
+    const vol = volumeSlider.value / 100;
+    audio.volume = vol;
+    audio.muted = (vol === 0);
+    updateVolumeIcon(vol, audio.muted);
+  });
+
+  // Activar/desactivar Mute
+  let preMuteVolume = 80;
+  function toggleMute() {
+    if (audio.muted) {
+      audio.muted = false;
+      audio.volume = preMuteVolume / 100;
+      volumeSlider.value = preMuteVolume;
+      updateVolumeIcon(audio.volume, false);
+    } else {
+      preMuteVolume = volumeSlider.value;
+      audio.muted = true;
+      audio.volume = 0;
+      volumeSlider.value = 0;
+      updateVolumeIcon(0, true);
+    }
+  }
+
+  function updateVolumeIcon(vol, isMuted) {
+    if (isMuted || vol === 0) {
+      volumeIcon.setAttribute('data-lucide', 'volume-x');
+    } else if (vol < 0.4) {
+      volumeIcon.setAttribute('data-lucide', 'volume-1');
+    } else {
+      volumeIcon.setAttribute('data-lucide', 'volume-2');
+    }
+    lucide.createIcons();
+  }
+
+  // Formateador de tiempo
+  function formatTime(seconds) {
+    if (isNaN(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  }
+</script>
+</body>
+
+</html>

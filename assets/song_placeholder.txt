@@ -1,0 +1,4 @@
+🎵 ¡Hola! Coloca aquí tu archivo de audio relajante preferido.
+Asegúrate de que se llame exactamente 'song.mp3' para que el reproductor de audio personalizado lo lea automáticamente.
+
+Recomendación: Puedes usar melodías instrumentales, sonidos de la naturaleza, ruido blanco o música relajante de cajita musical.
